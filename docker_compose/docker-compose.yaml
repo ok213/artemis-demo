@@ -1,0 +1,41 @@
+services:
+  artemis:
+    container_name: artemis
+    image: apache/activemq-artemis:2.44.0-alpine
+    environment:
+      ARTEMIS_USER: artemis
+      ARTEMIS_PASSWORD: artemis
+      ARTEMIS_KEYSTORE_PATH: /opt/pki/server.pfx
+      ARTEMIS_KEYSTORE_PASSWORD: password
+      ARTEMIS_KEYSTORE_TYPE: PKCS12
+      ARTEMIS_TRUSTSTORE_PATH: /opt/pki/truststore.pfx
+      ARTEMIS_TRUSTSTORE_PASSWORD: truststore
+      ARTEMIS_TRUSTSTORE_TYPE: PKCS12
+    volumes:
+      - ./pki/:/opt/pki:ro
+      - ./conf/:/var/lib/artemis-instance/etc-override/:rw
+    ports:
+      - 1883:1883         # MQTT
+      - 5672:5672         #	AMPQ
+      - 8161:8161         # WebConsole  http://localhost:8161
+      - 9404:9404         # JMX Exporter
+      - 61613:61613       #	STOMP
+      - 61614:61614       #	WS
+      - 61616:61616       #	OpenWire
+    networks:
+      - artemis_net
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+    logging:
+      options:
+        max-size: 10m
+        max-file: '1'
+
+networks:
+  artemis_net:
+    name: artemis_net
+    driver: bridge

@@ -1,0 +1,35 @@
+server:
+  port: 9001
+
+spring:
+  application:
+    name: consumer
+  main:
+    banner-mode: off
+#  artemis:
+#    mode: embedded
+#    broker-url: tcp://localhost:61616
+#    user: artemis
+#    password: artemis
+#    embedded:
+#      enabled: true
+#      persistent: false
+#      queues: test.embedded.queue
+
+jms:
+  queue:
+    auto: test.queue    # queue created by the application
+    manual: demoQueue   # queue created by broker.xml
+
+artemis:
+  broker-url: tcp://localhost:61616
+  user: artemis
+  password: artemis
+  ssl:
+    enabled: true
+    key-store-path: ./docker_compose/pki/client.pfx
+    key-store-password: client
+    key-store-type: "PKCS12"
+    trust-store-path: ./docker_compose/pki/truststore.pfx
+    trust-store-password: truststore
+    trust-store-type: "PKCS12"

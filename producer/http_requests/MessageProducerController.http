@@ -1,0 +1,10 @@
+### Send message
+POST {{host}}/producer/send
+Content-Type: application/json
+
+{
+  "queueName": "demoQueue",
+  "messageType": "INFO",
+  "text": "The message was sent from the controller."
+}
+
